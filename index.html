@@ -52,6 +52,8 @@ input:focus,select:focus{outline:2px solid var(--blue);outline-offset:0;border-c
 .big .v{font-size:2.6rem;font-weight:700;color:var(--blue);line-height:1}
 .big .u{color:var(--muted)}
 .badge{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+.uvp{min-width:2.1em;text-align:center;padding:3px 8px;font-size:.85rem}
+.uv0{background:#e8f5e9;color:#2e7d32}.uv1{background:#fff8d6;color:#7a6000}.uv2{background:#fff0e0;color:#b35400}.uv3{background:#fdecea;color:#c62828}.uv4{background:#f3e5f5;color:#7b1fa2}
 .b-ok{background:var(--ok-t);color:var(--ok)}.b-warn{background:var(--warn-t);color:var(--warn)}.b-bad{background:var(--bad-t);color:var(--bad)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
 .kv div{background:var(--bg);border-radius:7px;padding:8px 10px;font-size:.88rem}
@@ -82,7 +84,7 @@ footer b{color:var(--blue)}
   <div class="hwrap">
     <img src="data:image/png;base64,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" alt="Logo SCHO">
     <div class="htxt">
-      <h1>WBGT Colombia <span>V1.1</span></h1>
+      <h1>WBGT Colombia <span>V1.2</span></h1>
       <p>Estrés térmico ocupacional · Sociedad Colombiana de Higienistas Ocupacionales</p>
     </div>
   </div>
@@ -109,13 +111,15 @@ footer b{color:var(--blue)}
     </div>
     <div class="btns">
       <button class="btn" id="rtGo">Consultar</button>
-      <button class="btn sec" id="rtAll">Comparar las 10 ciudades</button>
+      <button class="btn sec" id="rtAll">Comparar las 12 ciudades</button>
     </div>
     <div id="rtMsg"></div>
   </div>
   <div class="card result" id="rtRes">
     <div id="rtHead"></div>
     <div id="rtEval"></div>
+    <h3>Radiación ultravioleta</h3>
+    <div id="rtUv"></div>
     <h3>Pronóstico por horas (hoy)</h3>
     <div class="chart"><canvas id="rtChart"></canvas></div>
     <div class="tbl" id="rtTable"></div>
@@ -124,7 +128,7 @@ footer b{color:var(--blue)}
   <div class="card result" id="allRes">
     <h2>Comparación entre ciudades (ahora)</h2>
     <div class="tbl" id="allTable"></div>
-    <p class="note">Estimación con el modelo de Liljegren a partir de datos de Open-Meteo, trabajador en la condición seleccionada arriba.</p>
+    <p class="note">Estimación con el modelo de Liljegren a partir de datos de Open-Meteo, trabajador en la condición seleccionada arriba. El índice UV corresponde a cielo abierto en la hora actual.</p>
   </div>
 </section>
 
@@ -194,10 +198,21 @@ footer b{color:var(--blue)}
       <tr><td><span class="badge b-warn">Entre AL y TLV</span></td><td>Aceptable solo para trabajadores aclimatados, dentro de un programa de manejo del estrés térmico.</td></tr>
       <tr><td><span class="badge b-bad">Supera el límite</span></td><td>Se requieren controles específicos y evaluación detallada (tiempos de exposición, régimen trabajo-descanso, monitoreo fisiológico).</td></tr>
     </table>
-    <h3>4. Limitaciones</h3>
+    <h3>4. Índice UV</h3>
+    <p>La radiación ultravioleta es un riesgo distinto del estrés térmico: no calienta el cuerpo de forma apreciable y no forma parte del WBGT, pero causa quemaduras, daño ocular y cáncer de piel en los trabajadores al aire libre. Aumenta con la altitud y con la cercanía al ecuador, por lo que en ciudades altas como Bogotá puede ser extremo aunque el WBGT sea bajo. La herramienta muestra el índice UV pronosticado por Open-Meteo y lo clasifica según la OMS:</p>
+    <table style="margin-top:8px">
+      <tr><th>Índice UV</th><th>Categoría</th><th>Protección</th></tr>
+      <tr><td>0 – 2</td><td><span class="badge uv0">Bajo</span></td><td>No se requiere protección especial.</td></tr>
+      <tr><td>3 – 5</td><td><span class="badge uv1">Moderado</span></td><td rowspan="2">Se requiere protección: ropa de manga larga, sombrero o cubrenuca, gafas con filtro UV, protector solar y sombra en las horas centrales del día.</td></tr>
+      <tr><td>6 – 7</td><td><span class="badge uv2">Alto</span></td></tr>
+      <tr><td>8 – 10</td><td><span class="badge uv3">Muy alto</span></td><td rowspan="2">Protección extra: además de lo anterior, evitar o reprogramar el trabajo al sol entre las 10 y las 15 h.</td></tr>
+      <tr><td>11 o más</td><td><span class="badge uv4">Extremo</span></td></tr>
+    </table>
+    <h3>5. Limitaciones</h3>
     <ul class="l">
       <li>El resultado es una <b>estimación</b>. No reemplaza la medición en el puesto de trabajo con un monitor WBGT calibrado.</li>
       <li>Los datos de ciudad provienen de un modelo meteorológico (Open-Meteo) para el área urbana, no del sitio exacto. Fuentes locales de calor (hornos, asfalto, techos metálicos) no están incluidas.</li>
+      <li>El índice UV es un pronóstico para cielo abierto en el área urbana. No reemplaza la evaluación de la exposición a radiación ultravioleta en el puesto de trabajo.</li>
       <li>La evaluación supone exposición continua a la condición indicada. Para exposiciones variables se requiere un promedio ponderado en el tiempo (ver HeatStressRisk de la SCHO).</li>
     </ul>
     <h3>Referencias</h3>
@@ -205,6 +220,7 @@ footer b{color:var(--blue)}
       <li>Liljegren JC, Carhart RA, Lawday P, Tschopp S, Sharp R. Modeling the Wet Bulb Globe Temperature Using Standard Meteorological Measurements. J Occup Environ Hyg. 2008;5(10):645-655.</li>
       <li>ISO 7243:2017. Ergonomics of the thermal environment — Assessment of heat stress using the WBGT index.</li>
       <li>ACGIH. TLVs® and BEIs® — Heat Stress and Strain. Edición vigente.</li>
+      <li>Organización Mundial de la Salud (OMS). Global Solar UV Index: A Practical Guide. Ginebra, 2002.</li>
       <li>Datos meteorológicos: Open-Meteo.com (licencia CC BY 4.0).</li>
     </ul>
   </div>
@@ -241,7 +257,7 @@ footer b{color:var(--blue)}
 
 <footer>
   Herramienta gratuita de la <b>Sociedad Colombiana de Higienistas Ocupacionales — SCHO</b><br>
-  Álvaro Araque García · Comité Académico · Versión 1.1 (octubre 2026)<br>
+  Álvaro Araque García · Comité Académico · Versión 1.2 (diciembre 2026)<br>
   Los datos que usted ingresa se procesan solo en su dispositivo.
 </footer>
 
@@ -411,12 +427,29 @@ var TZ = 'America/Bogota';
 var CITIES = [
   {name:'Bogotá',lat:4.7110,lon:-74.0721,alt:2640},{name:'Medellín',lat:6.2442,lon:-75.5812,alt:1495},
   {name:'Cali',lat:3.4516,lon:-76.5320,alt:1000},{name:'Barranquilla',lat:10.9639,lon:-74.7964,alt:18},
+  {name:'Cartagena',lat:10.3910,lon:-75.4794,alt:2},{name:'Santa Marta',lat:11.2408,lon:-74.1990,alt:6},
   {name:'Cúcuta',lat:7.8939,lon:-72.5078,alt:320},{name:'Valledupar',lat:10.4631,lon:-73.2532,alt:169},
   {name:'Barrancabermeja',lat:7.0653,lon:-73.8547,alt:75},{name:'Neiva',lat:2.9273,lon:-75.2819,alt:442},
   {name:'Montería',lat:8.7479,lon:-75.8814,alt:18},{name:'Riohacha',lat:11.5444,lon:-72.9072,alt:5}
 ];
 function $(id){return document.getElementById(id);}
 function fmt(x,d){return (x==null||isNaN(x))?'—':x.toFixed(d==null?1:d).replace('.',',');}
+/* Índice UV (categorías de la OMS) */
+function uvCat(u){
+  if(u==null||isNaN(u)) return null;
+  var v=Math.round(u);
+  if(v<=2) return {k:0,t:'Bajo',rec:'No se requieren medidas especiales de protección solar.'};
+  if(v<=5) return {k:1,t:'Moderado',rec:'Se requiere protección: camisa de manga larga, sombrero de ala ancha o casco con cubrenuca, gafas con filtro UV y protector solar FPS 30 o más en la piel expuesta. Buscar sombra en las horas centrales del día.'};
+  if(v<=7) return {k:2,t:'Alto',rec:'Se requiere protección: camisa de manga larga, sombrero de ala ancha o casco con cubrenuca, gafas con filtro UV y protector solar FPS 30 o más, renovado cada 2 horas o después de sudar mucho. Proveer sombra y reducir la exposición entre las 10 y las 15 h.'};
+  if(v<=10) return {k:3,t:'Muy alto',rec:'Protección extra: además de ropa de manga larga, cubrenuca, gafas con filtro UV y protector solar FPS 30 o más renovado con frecuencia, programar las tareas al aire libre fuera de las horas centrales del día y proveer sombra en los puestos fijos.'};
+  return {k:4,t:'Extremo',rec:'Protección extra: evitar en lo posible el trabajo al sol entre las 10 y las 15 h. Si es inevitable, ropa de manga larga, cubrenuca, gafas con filtro UV, protector solar FPS 30 o más renovado con frecuencia y sombra en los puestos fijos. La piel sin proteger puede quemarse en pocos minutos.'};
+}
+function uvBadge(u){var c=uvCat(u);return c?'<span class="badge uv'+c.k+'">'+Math.round(u)+' · '+c.t+'</span>':'—';}
+function uvPill(u){var c=uvCat(u);return c?'<span class="badge uvp uv'+c.k+'" title="'+c.t+'">'+Math.round(u)+'</span>':'—';}
+function uvAt(h,iso){ // valor UV horario que corresponde a la hora de 'iso'
+  if(!h||!h.uv_index) return null; var k=iso.slice(0,13), i=h.time.findIndex(function(t){return t.slice(0,13)===k;});
+  return i<0?null:h.uv_index[i];
+}
 
 /* Manifiesto PWA */
 try{
@@ -440,7 +473,7 @@ CITIES.forEach(function(c,i){
   var o=document.createElement('option');o.value=i;o.textContent=c.name+' ('+c.alt+' m)';$('city').appendChild(o);
   var o2=o.cloneNode(true);$('mLoc').appendChild(o2);
 });
-$('city').value=5;$('mLoc').value=5;
+(function(){var iv=CITIES.findIndex(function(c){return c.name==='Valledupar';});$('city').value=iv;$('mLoc').value=iv;})();
 (function(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
   $('mDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
 
@@ -478,7 +511,7 @@ var chart=null;
 function omURL(c){
   return 'https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&elevation='+c.alt+
     '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,shortwave_radiation,surface_pressure'+
-    '&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,shortwave_radiation,surface_pressure'+
+    '&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,shortwave_radiation,surface_pressure,uv_index'+
     '&wind_speed_unit=ms&timezone=GMT&forecast_days=2';
 }
 function localParts(d){ // fecha/hora en Bogotá
@@ -508,18 +541,25 @@ $('rtGo').addEventListener('click',async function(ev){
       '<div>Viento (10 m)<b>'+fmt(cu.wind_speed_10m)+' m/s</b></div><div>Radiación solar<b>'+(shade?'0 (sombra)':Math.round(cu.shortwave_radiation)+' W/m²')+'</b></div>'+
       '<div>Globo estimado<b>'+fmt(res.tg)+' °C</b></div><div>Bulbo húmedo natural<b>'+fmt(res.tnwb)+' °C</b></div></div>';
     $('rtEval').innerHTML=evalHtml(res.wbgt);
+    var uvNow=uvAt(d.hourly,cu.time), uvMax=null;
+    d.hourly.time.forEach(function(t,i){if(localParts(new Date(t+'Z')).day===lp.day&&d.hourly.uv_index&&d.hourly.uv_index[i]!=null) uvMax=Math.max(uvMax==null?0:uvMax,d.hourly.uv_index[i]);});
+    var uc=uvCat(uvNow), um=uvCat(uvMax);
+    $('rtUv').innerHTML=(uvNow==null&&uvMax==null)?'<p class="note">Índice UV no disponible en este momento.</p>':
+      '<div class="kv"><div>Índice UV ahora<b>'+uvBadge(uvNow)+'</b></div><div>Máximo del día<b>'+uvBadge(uvMax)+'</b></div></div>'+
+      (um&&um.k>0?'<div class="rec '+(um.k>=3?'bad':'warn')+'"><b>Protección frente a la radiación UV'+(uc&&uc.k===um.k?'':' (según el máximo del día)')+':</b> '+um.rec+'</div>':'<div class="rec ok">'+(um?um.rec:'')+'</div>')+
+      '<p class="note">El índice UV es un riesgo distinto del estrés térmico y no forma parte del WBGT. Corresponde a cielo abierto: la sombra lo reduce, pero no lo elimina.</p>';
     // horas de hoy (hora local)
     var h=d.hourly, rows=[], today=lp.day;
     for(var i=0;i<h.time.length;i++){
       var t=new Date(h.time[i]+'Z'), l=localParts(t);
       if(l.day!==today) continue;
       var x=calcPoint(c,h.temperature_2m[i],h.relative_humidity_2m[i],h.wind_speed_10m[i],h.shortwave_radiation[i],h.surface_pressure[i],t,shade,60);
-      rows.push({hm:l.hm,ta:h.temperature_2m[i],rh:h.relative_humidity_2m[i],sol:h.shortwave_radiation[i],w:x.wbgt,cur:l.hm.slice(0,2)===lp.hm.slice(0,2)});
+      rows.push({hm:l.hm,ta:h.temperature_2m[i],rh:h.relative_humidity_2m[i],sol:h.shortwave_radiation[i],uv:h.uv_index?h.uv_index[i]:null,w:x.wbgt,cur:l.hm.slice(0,2)===lp.hm.slice(0,2)});
     }
     var e=evaluate(0), TLV=e.c.TLV, AL=e.c.AL, caf=e.w.caf;
-    var html='<table><tr><th>Hora</th><th>Temp.</th><th>HR</th><th>Radiación</th><th>WBGT</th><th>WBGT ef.</th></tr>';
+    var html='<table><tr><th>Hora</th><th>Temp.</th><th>HR</th><th>Radiación</th><th>UV</th><th>WBGT</th><th>WBGT ef.</th></tr>';
     rows.forEach(function(r){var ef=r.w+caf, col=ef>=(e.w.accl?TLV:AL)?'var(--bad)':(ef>=AL?'var(--warn)':'var(--ok)');
-      html+='<tr'+(r.cur?' class="now"':'')+'><td>'+r.hm+'</td><td>'+fmt(r.ta)+'</td><td>'+Math.round(r.rh)+' %</td><td>'+(shade?'—':Math.round(r.sol))+'</td><td>'+fmt(r.w)+'</td><td style="color:'+col+';font-weight:700">'+fmt(ef)+'</td></tr>';});
+      html+='<tr'+(r.cur?' class="now"':'')+'><td>'+r.hm+'</td><td>'+fmt(r.ta)+'</td><td>'+Math.round(r.rh)+' %</td><td>'+(shade?'—':Math.round(r.sol))+'</td><td>'+uvPill(r.uv)+'</td><td>'+fmt(r.w)+'</td><td style="color:'+col+';font-weight:700">'+fmt(ef)+'</td></tr>';});
     $('rtTable').innerHTML=html+'</table>';
     if(window.Chart){
       if(chart) chart.destroy();
@@ -543,15 +583,15 @@ $('rtAll').addEventListener('click',async function(){
   await Promise.all(CITIES.map(async function(c){
     try{var d=await fetchCity(c),cu=d.current,now=new Date(cu.time+'Z');
       var r=calcPoint(c,cu.temperature_2m,cu.relative_humidity_2m,cu.wind_speed_10m,cu.shortwave_radiation,cu.surface_pressure,now,shade,15);
-      out.push({c:c,ta:cu.temperature_2m,rh:cu.relative_humidity_2m,w:r.wbgt});}
+      out.push({c:c,ta:cu.temperature_2m,rh:cu.relative_humidity_2m,w:r.wbgt,uv:uvAt(d.hourly,cu.time)});}
     catch(e){out.push({c:c,err:true});}
   }));
   out.sort(function(a,b){return (b.w||-99)-(a.w||-99);});
-  var html='<table><tr><th>Ciudad</th><th>Temp.</th><th>HR</th><th>WBGT</th><th>Evaluación</th></tr>';
+  var html='<table><tr><th>Ciudad</th><th>Temp.</th><th>HR</th><th>WBGT</th><th>UV</th><th>Evaluación</th></tr>';
   out.forEach(function(r){
-    if(r.err){html+='<tr><td>'+r.c.name+'</td><td colspan="4">Sin datos</td></tr>';return;}
+    if(r.err){html+='<tr><td>'+r.c.name+'</td><td colspan="5">Sin datos</td></tr>';return;}
     var e=evaluate(r.w),b={ok:'b-ok',warn:'b-warn',bad:'b-bad'}[e.cls];
-    html+='<tr><td>'+r.c.name+'</td><td>'+fmt(r.ta)+' °C</td><td>'+Math.round(r.rh)+' %</td><td><b>'+fmt(r.w)+'</b></td><td><span class="badge '+b+'">'+e.txt+'</span></td></tr>';
+    html+='<tr><td>'+r.c.name+'</td><td>'+fmt(r.ta)+' °C</td><td>'+Math.round(r.rh)+' %</td><td><b>'+fmt(r.w)+'</b></td><td>'+uvPill(r.uv)+'</td><td><span class="badge '+b+'">'+e.txt+'</span></td></tr>';
   });
   $('allTable').innerHTML=html+'</table>'; btn.disabled=false;
 });
